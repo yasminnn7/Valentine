@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background: #fff0f5;
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  /* Intro */
+  #intro {
+    text-align: center;
+  }
+
+  #title {
+    font-size: 3em;
+  }
+
+  #claim {
+    margin-top: 20px;
+    font-size: 1.6em;
+    color: #d81b60;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  /* Scene */
+  #scene {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  #person-container {
+    position: absolute;
+    bottom: 50px;
+    left: -120px;
+    display: flex;
+    align-items: center;
+    transition: left 3s ease-out;
+    font-size: 4.5em; /* POPPETJE GROTER GEMAAKT */
+  }
+
+  #person-container.walk {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #flowers {
+    font-size: 3em; /* blijft hetzelfde, iets kleiner dan poppetje */
+    margin-left: 0.2em;
+    transition: all 1s ease-out;
+    opacity: 1;
+  }
+
+  /* tulpen overhandigen */
+  #flowers.give {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+
+  /* Tekst */
+  #text {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    font-size: 2.5em;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+  #text.show {
+    opacity: 1;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div id="title">🌸 Happy Valentine’s Day 🌸</div>
+  <div id="claim">Click to claim ✨</div>
+</div>
+
+<div id="scene">
+  <div id="person-container">
+    🧍🏻‍♀️<span id="flowers">🌷🌷🌷</span>
+  </div>
+  <div id="text">These are for you, cutie 💖</div>
+</div>
+
+<script>
+const claim = document.getElementById("claim");
+const intro = document.getElementById("intro");
+const scene = document.getElementById("scene");
+const personContainer = document.getElementById("person-container");
+const flowers = document.getElementById("flowers");
+const text = document.getElementById("text");
+
+claim.addEventListener("click", () => {
+  intro.style.display = "none";
+  scene.style.display = "block";
+
+  // laat poppetje lopen
+  setTimeout(() => {
+    personContainer.classList.add("walk");
+  }, 100);
+
+  // tulpen “geven” als poppetje bijna midden is
+  setTimeout(() => {
+    flowers.classList.add("give");
+  }, 2500);
+
+  // tekst laten verschijnen
+  setTimeout(() => {
+    text.classList.add("show");
+  }, 3200);
+});
+</script>
+
+</body>
+</html>
+
